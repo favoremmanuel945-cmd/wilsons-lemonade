@@ -17496,3 +17496,75 @@ html[data-theme="dark"]
       445px !important;
   }
 }
+
+/* ========================================
+   MOBILE HERO VIDEO RELIABILITY FIX
+======================================== */
+
+@media (max-width: 680px), (pointer: coarse) {
+
+  .cinematic-hero--mobile {
+    position: relative !important;
+
+    height: 100svh !important;
+    min-height: 680px !important;
+
+    overflow: hidden !important;
+  }
+
+
+  .cinematic-hero--mobile
+  .cinematic-hero__video {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 100% !important;
+    min-height: 100% !important;
+
+    object-fit: cover !important;
+
+    object-position:
+      60%
+      center !important;
+
+    opacity: 1 !important;
+
+    visibility:
+      visible !important;
+
+    z-index: 0 !important;
+
+    transform:
+      none !important;
+
+    background:
+      #d9cfad;
+  }
+
+
+  .cinematic-hero--mobile
+  .cinematic-hero__overlay {
+    z-index: 1 !important;
+
+    pointer-events:
+      none !important;
+  }
+
+
+  .cinematic-hero--mobile
+  .cinematic-hero__copy-panel {
+    z-index: 4 !important;
+  }
+
+
+  .cinematic-hero--mobile
+  .cinematic-hero__scroll {
+    z-index: 5 !important;
+  }
+}
