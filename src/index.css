@@ -17650,3 +17650,1119 @@ html[data-theme="dark"]
       5 !important;
   }
 }
+
+/* ========================================
+   MOBILE HERO FRAME SEQUENCE
+======================================== */
+
+.cinematic-hero__canvas {
+  display: none;
+}
+
+
+/* MOBILE / TOUCH DEVICES */
+
+@media (max-width: 680px), (pointer: coarse) {
+
+  .cinematic-hero--frames {
+    position: relative !important;
+
+    height: 100svh !important;
+    min-height: 680px !important;
+
+    overflow: hidden !important;
+
+    background: #d9cfad;
+  }
+
+
+  /* HIDE VIDEO ON MOBILE */
+
+  .cinematic-hero--frames
+  .cinematic-hero__video {
+    display: none !important;
+  }
+
+
+  /* FRAME-SEQUENCE CANVAS */
+
+  .cinematic-hero--frames
+  .cinematic-hero__canvas {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    z-index: 0 !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    pointer-events: none !important;
+
+    background: #d9cfad;
+
+    transform: translateZ(0);
+
+    backface-visibility: hidden;
+
+    -webkit-backface-visibility: hidden;
+  }
+
+
+  /* READABILITY OVERLAY */
+
+  .cinematic-hero--frames
+  .cinematic-hero__overlay {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    z-index: 1 !important;
+
+    pointer-events: none !important;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(242, 232, 202, 0.9) 0%,
+        rgba(242, 232, 202, 0.72) 23%,
+        rgba(242, 232, 202, 0.4) 48%,
+        rgba(242, 232, 202, 0.12) 70%,
+        transparent 90%
+      ) !important;
+  }
+
+
+  /* DARK MODE OVERLAY */
+
+  html[data-theme="dark"]
+  .cinematic-hero--frames
+  .cinematic-hero__overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(15, 17, 13, 0.92) 0%,
+        rgba(15, 17, 13, 0.75) 23%,
+        rgba(15, 17, 13, 0.42) 48%,
+        rgba(15, 17, 13, 0.12) 72%,
+        transparent 90%
+      ) !important;
+  }
+
+
+  /* COPY */
+
+  .cinematic-hero--frames
+  .cinematic-hero__copy-panel {
+    position: absolute !important;
+
+    z-index: 4 !important;
+
+    top: 30% !important;
+    left: 16px !important;
+
+    width:
+      calc(
+        100% - 32px
+      ) !important;
+
+    max-width: 420px !important;
+
+    transform:
+      translateY(-50%) !important;
+  }
+
+
+  .cinematic-hero--frames
+  .cinematic-hero__eyebrow {
+    margin-bottom: 12px !important;
+
+    font-size: 0.5rem !important;
+
+    letter-spacing:
+      0.18em !important;
+  }
+
+
+  .cinematic-hero--frames
+  .cinematic-hero__headline {
+    font-size: clamp(
+      3.2rem,
+      15.5vw,
+      4.9rem
+    ) !important;
+
+    line-height:
+      0.86 !important;
+
+    letter-spacing:
+      -0.055em !important;
+  }
+
+
+  .cinematic-hero--frames
+  .cinematic-hero__description {
+    max-width: 285px !important;
+
+    margin-top: 17px !important;
+
+    font-size: 0.79rem !important;
+
+    line-height:
+      1.55 !important;
+  }
+
+
+  .cinematic-hero--frames
+  .cinematic-hero__actions {
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: flex-start !important;
+
+    gap: 10px !important;
+
+    margin-top: 20px !important;
+  }
+
+
+  /* SCROLL INDICATOR */
+
+  .cinematic-hero--frames
+  .cinematic-hero__scroll {
+    position: absolute !important;
+
+    z-index: 5 !important;
+
+    left: 16px !important;
+
+    bottom: 18px !important;
+
+    font-size: 0.45rem !important;
+  }
+}
+
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 420px) {
+
+  .cinematic-hero--frames
+  .cinematic-hero__headline {
+    font-size: clamp(
+      3rem,
+      15vw,
+      4.3rem
+    ) !important;
+  }
+}
+
+/* ========================================
+   MOBILE HERO FRAME SEQUENCE
+======================================== */
+
+.cinematic-hero__canvas {
+  display: none;
+}
+
+
+/* ========================================
+   MOBILE ONLY
+======================================== */
+
+@media (max-width: 680px), (pointer: coarse) {
+
+  .cinematic-hero--frames {
+    position: relative !important;
+
+    width: 100% !important;
+
+    height: 100svh !important;
+
+    min-height: 680px !important;
+
+    overflow: hidden !important;
+
+    background: #d9cfad !important;
+  }
+
+
+  /* ----------------------------------------
+     FRAME CANVAS
+  ---------------------------------------- */
+
+  .cinematic-hero--frames
+  .cinematic-hero__canvas {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    z-index: 0 !important;
+
+    display: block !important;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    min-width: 100% !important;
+
+    min-height: 100% !important;
+
+    object-fit: cover !important;
+
+    background: #d9cfad !important;
+
+    pointer-events: none !important;
+  }
+
+
+  /* ----------------------------------------
+     OVERLAY
+  ---------------------------------------- */
+
+  .cinematic-hero--frames
+  .cinematic-hero__overlay {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    z-index: 1 !important;
+
+    pointer-events: none !important;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(30, 29, 22, 0.34) 0%,
+        rgba(30, 29, 22, 0.12) 27%,
+        rgba(30, 29, 22, 0.06) 52%,
+        rgba(30, 29, 22, 0.16) 100%
+      ) !important;
+  }
+
+
+  /* ----------------------------------------
+     COPY
+  ---------------------------------------- */
+
+  .cinematic-hero--frames
+  .cinematic-hero__copy-panel {
+    position: absolute !important;
+
+    z-index: 4 !important;
+
+    top: 31% !important;
+
+    left: 16px !important;
+
+    width:
+      calc(
+        100% - 32px
+      ) !important;
+
+    max-width: 420px !important;
+
+    transform:
+      translateY(-50%) !important;
+  }
+
+
+  .cinematic-hero--frames
+  .cinematic-hero__headline {
+    font-size: clamp(
+      3.2rem,
+      15.5vw,
+      4.9rem
+    ) !important;
+
+    line-height: 0.86 !important;
+
+    letter-spacing:
+      -0.055em !important;
+  }
+
+
+  .cinematic-hero--frames
+  .cinematic-hero__description {
+    max-width: 290px !important;
+
+    margin-top: 16px !important;
+
+    font-size: 0.8rem !important;
+
+    line-height: 1.55 !important;
+  }
+
+
+  /* ----------------------------------------
+     SCROLL INDICATOR
+  ---------------------------------------- */
+
+  .cinematic-hero--frames
+  .cinematic-hero__scroll {
+    position: absolute !important;
+
+    z-index: 5 !important;
+
+    left: 16px !important;
+
+    bottom: 18px !important;
+  }
+
+
+  /* ----------------------------------------
+     DESKTOP VIDEO SHOULD NOT APPEAR
+     ON MOBILE
+  ---------------------------------------- */
+
+  .cinematic-hero--frames
+  .cinematic-hero__video {
+    display: none !important;
+  }
+}
+
+
+/* ========================================
+   EXTRA SMALL PHONES
+======================================== */
+
+@media (max-width: 420px) {
+
+  .cinematic-hero--frames {
+    min-height: 640px !important;
+  }
+
+
+  .cinematic-hero--frames
+  .cinematic-hero__copy-panel {
+    top: 30% !important;
+  }
+
+
+  .cinematic-hero--frames
+  .cinematic-hero__headline {
+    font-size: clamp(
+      3rem,
+      15vw,
+      4.25rem
+    ) !important;
+  }
+}
+
+/* =========================================================
+   WILSON'S — DEFINITIVE MOBILE CINEMATIC HERO RESET
+   KEEP THIS AS THE LAST BLOCK IN index.css
+========================================================= */
+
+@media (max-width: 680px), (pointer: coarse) {
+
+  /* HERO CONTAINER */
+
+  .cinematic-hero,
+  .cinematic-hero--frames {
+    position: relative !important;
+
+    display: block !important;
+
+    width: 100% !important;
+
+    height: 100svh !important;
+    min-height: 100svh !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+
+    background: #d8cba5 !important;
+
+    isolation: isolate !important;
+  }
+
+
+  /* =====================================================
+     FRAME CANVAS
+  ===================================================== */
+
+  .cinematic-hero__canvas,
+  .cinematic-hero--frames .cinematic-hero__canvas {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 100% !important;
+    min-height: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    z-index: 0 !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    background: #d8cba5 !important;
+
+    pointer-events: none !important;
+
+    transform: none !important;
+
+    border: 0 !important;
+
+    object-fit: unset !important;
+  }
+
+
+  /* DESKTOP VIDEO MUST NOT EXIST VISUALLY ON MOBILE */
+
+  .cinematic-hero--frames .cinematic-hero__video,
+  .cinematic-hero__video {
+    display: none !important;
+  }
+
+
+  /* =====================================================
+     OVERLAY
+     
+     IMPORTANT:
+     no large opaque block
+  ===================================================== */
+
+  .cinematic-hero__overlay,
+  .cinematic-hero--frames .cinematic-hero__overlay {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    z-index: 1 !important;
+
+    pointer-events: none !important;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(15, 15, 12, 0.18) 0%,
+        rgba(15, 15, 12, 0.08) 32%,
+        rgba(15, 15, 12, 0.03) 58%,
+        rgba(15, 15, 12, 0.12) 100%
+      ) !important;
+
+    opacity: 1 !important;
+
+    transform: none !important;
+  }
+
+
+  /* DARK MODE:
+     keep image visible instead of covering it */
+
+  html[data-theme="dark"]
+  .cinematic-hero__overlay,
+  html[data-theme="dark"]
+  .cinematic-hero--frames
+  .cinematic-hero__overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 10, 7, 0.28) 0%,
+        rgba(8, 10, 7, 0.13) 35%,
+        rgba(8, 10, 7, 0.05) 60%,
+        rgba(8, 10, 7, 0.16) 100%
+      ) !important;
+  }
+
+
+  /* =====================================================
+     COPY
+  ===================================================== */
+
+  .cinematic-hero__copy-panel,
+  .cinematic-hero--frames
+  .cinematic-hero__copy-panel {
+    position: absolute !important;
+
+    top: 29% !important;
+    left: 18px !important;
+
+    right: auto !important;
+    bottom: auto !important;
+
+    width:
+      calc(100% - 36px) !important;
+
+    max-width: 390px !important;
+
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    z-index: 5 !important;
+
+    transform:
+      translateY(-50%) !important;
+
+    background: transparent !important;
+
+    pointer-events: auto !important;
+  }
+
+
+  .cinematic-hero__eyebrow {
+    margin:
+      0
+      0
+      12px !important;
+
+    font-size: 0.5rem !important;
+
+    line-height: 1.3 !important;
+
+    letter-spacing:
+      0.18em !important;
+  }
+
+
+  .cinematic-hero__headline {
+    margin: 0 !important;
+
+    max-width: 100% !important;
+
+    font-size:
+      clamp(
+        3.15rem,
+        15vw,
+        4.85rem
+      ) !important;
+
+    line-height:
+      0.86 !important;
+
+    letter-spacing:
+      -0.055em !important;
+  }
+
+
+  .cinematic-hero__description {
+    max-width: 290px !important;
+
+    margin:
+      16px
+      0
+      0 !important;
+
+    font-size:
+      0.79rem !important;
+
+    line-height:
+      1.55 !important;
+  }
+
+
+  /* =====================================================
+     CTA
+  ===================================================== */
+
+  .cinematic-hero__actions {
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: flex-start !important;
+
+    gap: 10px !important;
+
+    margin-top:
+      18px !important;
+  }
+
+
+  /* =====================================================
+     SCROLL INDICATOR
+  ===================================================== */
+
+  .cinematic-hero__scroll,
+  .cinematic-hero--frames
+  .cinematic-hero__scroll {
+    position: absolute !important;
+
+    left: 18px !important;
+    right: 18px !important;
+
+    bottom: 20px !important;
+
+    top: auto !important;
+
+    z-index: 6 !important;
+
+    width: auto !important;
+
+    margin: 0 !important;
+
+    background: transparent !important;
+  }
+
+
+  /* =====================================================
+     REMOVE OLD PSEUDO ELEMENTS THAT MAY COVER CANVAS
+  ===================================================== */
+
+  .cinematic-hero::before,
+  .cinematic-hero::after,
+  .cinematic-hero--frames::before,
+  .cinematic-hero--frames::after {
+    display: none !important;
+
+    content: none !important;
+  }
+}
+
+
+/* =========================================================
+   SMALL IPHONES
+========================================================= */
+
+@media (max-width: 420px) {
+
+  .cinematic-hero,
+  .cinematic-hero--frames {
+    height: 100svh !important;
+
+    min-height: 100svh !important;
+  }
+
+
+  .cinematic-hero__copy-panel,
+  .cinematic-hero--frames
+  .cinematic-hero__copy-panel {
+    top: 28% !important;
+
+    left: 16px !important;
+
+    width:
+      calc(100% - 32px) !important;
+  }
+
+
+  .cinematic-hero__headline {
+    font-size:
+      clamp(
+        2.95rem,
+        14.7vw,
+        4.15rem
+      ) !important;
+  }
+
+
+  .cinematic-hero__scroll {
+    left: 16px !important;
+    right: 16px !important;
+
+    bottom: 16px !important;
+  }
+}
+
+/* =========================================================
+   MOBILE HERO — IMAGE FRAME SEQUENCE
+   FINAL OVERRIDE
+========================================================= */
+
+.cinematic-hero__mobile-frame {
+  display: none;
+}
+
+
+@media (max-width: 680px), (pointer: coarse) {
+
+  .cinematic-hero--frames {
+    position: relative !important;
+
+    width: 100% !important;
+
+    height: 100svh !important;
+    min-height: 100svh !important;
+
+    overflow: hidden !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: #d8cba5 !important;
+
+    isolation: isolate !important;
+  }
+
+
+  /* REMOVE OLD CANVAS */
+
+  .cinematic-hero__canvas {
+    display: none !important;
+  }
+
+
+  /* FRAME IMAGE */
+
+  .cinematic-hero__mobile-frame {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 100% !important;
+    min-height: 100% !important;
+
+    object-fit: cover !important;
+
+    /*
+     * Slightly favor the product area
+     * instead of exact center.
+     */
+
+    object-position:
+      58%
+      center !important;
+
+    z-index: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    pointer-events: none !important;
+
+    user-select: none !important;
+    -webkit-user-select: none !important;
+
+    transform: none !important;
+
+    background: #d8cba5 !important;
+  }
+
+
+  /* OVERLAY */
+
+  .cinematic-hero--frames
+  .cinematic-hero__overlay {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    z-index: 1 !important;
+
+    pointer-events: none !important;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(15, 15, 12, 0.22) 0%,
+        rgba(15, 15, 12, 0.09) 32%,
+        rgba(15, 15, 12, 0.03) 58%,
+        rgba(15, 15, 12, 0.13) 100%
+      ) !important;
+  }
+
+
+  /* COPY */
+
+  .cinematic-hero--frames
+  .cinematic-hero__copy-panel {
+    position: absolute !important;
+
+    top: 29% !important;
+
+    left: 16px !important;
+
+    width:
+      calc(100% - 32px) !important;
+
+    max-width: 390px !important;
+
+    z-index: 5 !important;
+
+    transform:
+      translateY(-50%) !important;
+
+    background:
+      transparent !important;
+  }
+
+
+  /* SCROLL INDICATOR */
+
+  .cinematic-hero--frames
+  .cinematic-hero__scroll {
+    position: absolute !important;
+
+    left: 16px !important;
+    right: 16px !important;
+
+    bottom: 18px !important;
+
+    z-index: 6 !important;
+
+    background:
+      transparent !important;
+  }
+
+
+  /* REMOVE ANY OLD COVER ELEMENTS */
+
+  .cinematic-hero--frames::before,
+  .cinematic-hero--frames::after {
+    display: none !important;
+
+    content: none !important;
+  }
+}
+
+/* ========================================
+   FINAL MOBILE HERO VIDEO MODE
+======================================== */
+
+@media (max-width: 680px), (pointer: coarse) {
+
+  .cinematic-hero--mobile-video {
+    position: relative !important;
+
+    width: 100% !important;
+
+    height: 100svh !important;
+    min-height: 100svh !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+
+    background: #d8cba5 !important;
+  }
+
+
+  .cinematic-hero--mobile-video
+  .cinematic-hero__video {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 100% !important;
+    min-height: 100% !important;
+
+    object-fit: cover !important;
+
+    object-position:
+      60%
+      center !important;
+
+    z-index: 0 !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    transform: none !important;
+
+    pointer-events: none !important;
+
+    background: #d8cba5 !important;
+  }
+
+
+  .cinematic-hero--mobile-video
+  .cinematic-hero__overlay {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    z-index: 1 !important;
+
+    pointer-events: none !important;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(15, 15, 12, 0.23) 0%,
+        rgba(15, 15, 12, 0.09) 32%,
+        rgba(15, 15, 12, 0.04) 58%,
+        rgba(15, 15, 12, 0.14) 100%
+      ) !important;
+  }
+
+
+  .cinematic-hero--mobile-video
+  .cinematic-hero__copy-panel {
+    position: absolute !important;
+
+    top: 29% !important;
+    left: 16px !important;
+
+    width:
+      calc(100% - 32px) !important;
+
+    max-width: 390px !important;
+
+    z-index: 5 !important;
+
+    transform:
+      translateY(-50%) !important;
+
+    background: transparent !important;
+  }
+
+
+  .cinematic-hero--mobile-video
+  .cinematic-hero__headline {
+    font-size: clamp(
+      3rem,
+      15vw,
+      4.8rem
+    ) !important;
+
+    line-height: 0.86 !important;
+  }
+
+
+  .cinematic-hero--mobile-video
+  .cinematic-hero__description {
+    max-width: 290px !important;
+
+    font-size: 0.79rem !important;
+
+    line-height: 1.55 !important;
+  }
+
+
+  /* remove old mobile frame/canvas implementations */
+
+  .cinematic-hero__canvas,
+  .cinematic-hero__mobile-frame {
+    display: none !important;
+  }
+}
+
+/* ========================================
+   MOBILE HERO COPY TRANSITION
+======================================== */
+
+@media (max-width: 680px), (pointer: coarse) {
+
+  .cinematic-hero__copy-panel--transition {
+    animation:
+      wilsonsMobileCopyIn
+      0.72s
+      cubic-bezier(0.16, 1, 0.3, 1)
+      both;
+  }
+
+
+  @keyframes wilsonsMobileCopyIn {
+
+    from {
+      opacity: 0;
+
+      transform:
+        translateY(
+          calc(-50% + 20px)
+        );
+    }
+
+    to {
+      opacity: 1;
+
+      transform:
+        translateY(-50%);
+    }
+  }
+
+
+  .cinematic-hero--mobile-video
+  .cinematic-hero__eyebrow {
+    animation:
+      wilsonsMobileDetailIn
+      0.65s
+      0.05s
+      ease
+      both;
+  }
+
+
+  .cinematic-hero--mobile-video
+  .cinematic-hero__headline {
+    animation:
+      wilsonsMobileDetailIn
+      0.7s
+      0.1s
+      ease
+      both;
+  }
+
+
+  .cinematic-hero--mobile-video
+  .cinematic-hero__description {
+    animation:
+      wilsonsMobileDetailIn
+      0.7s
+      0.17s
+      ease
+      both;
+  }
+
+
+  .cinematic-hero--mobile-video
+  .cinematic-hero__actions {
+    animation:
+      wilsonsMobileDetailIn
+      0.7s
+      0.22s
+      ease
+      both;
+  }
+
+
+  @keyframes wilsonsMobileDetailIn {
+
+    from {
+      opacity: 0;
+
+      transform:
+        translateY(12px);
+    }
+
+    to {
+      opacity: 1;
+
+      transform:
+        translateY(0);
+    }
+  }
+}

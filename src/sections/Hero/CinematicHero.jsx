@@ -55,20 +55,140 @@ function CinematicHero() {
   const targetTimeRef = useRef(0);
   const rafRef = useRef(null);
   const lastSeekRef = useRef(0);
-  const primedRef = useRef(false);
 
+  const [isMobile, setIsMobile] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [activeState, setActiveState] = useState(0);
 
   useEffect(() => {
+    const query = window.matchMedia(
+      "(max-width: 680px), (pointer: coarse)"
+    );
+
+    const updateMode = () => {
+      setIsMobile(query.matches);
+    };
+
+    updateMode();
+
+    query.addEventListener?.(
+      "change",
+      updateMode
+    );
+
+    return () => {
+      query.removeEventListener?.(
+        "change",
+        updateMode
+      );
+    };
+  }, []);
+
+  /*
+   * ========================================
+   * MOBILE VIDEO PLAYBACK + TEXT TIMING
+   * ========================================
+   */
+
+  useEffect(() => {
+    const video = videoRef.current;
+
+    if (
+      !video ||
+      !videoReady ||
+      !isMobile
+    ) {
+      return;
+    }
+
+    video.muted = true;
+    video.loop = true;
+
+    const updateMobileText = () => {
+      if (
+        !video.duration ||
+        Number.isNaN(video.duration)
+      ) {
+        return;
+      }
+
+      const progress =
+        video.currentTime /
+        video.duration;
+
+      if (progress < 0.33) {
+        setActiveState(0);
+      } else if (progress < 0.7) {
+        setActiveState(1);
+      } else {
+        setActiveState(2);
+      }
+    };
+
+    const attemptPlay = async () => {
+      try {
+        await video.play();
+      } catch {
+        // Some browsers may delay autoplay.
+      }
+    };
+
+    video.addEventListener(
+      "timeupdate",
+      updateMobileText
+    );
+
+    video.addEventListener(
+      "loadeddata",
+      updateMobileText
+    );
+
+    video.addEventListener(
+      "seeked",
+      updateMobileText
+    );
+
+    attemptPlay();
+
+    return () => {
+      video.removeEventListener(
+        "timeupdate",
+        updateMobileText
+      );
+
+      video.removeEventListener(
+        "loadeddata",
+        updateMobileText
+      );
+
+      video.removeEventListener(
+        "seeked",
+        updateMobileText
+      );
+
+      video.pause();
+    };
+  }, [
+    isMobile,
+    videoReady,
+  ]);
+
+  /*
+   * ========================================
+   * DESKTOP SCROLL SCRUB
+   * ========================================
+   */
+
+  useEffect(() => {
     const section = sectionRef.current;
     const video = videoRef.current;
-    const progressLine = progressRef.current;
+    const progress = progressRef.current;
 
     if (
       !section ||
       !video ||
-      !videoReady
+      !videoReady ||
+      isMobile
     ) {
       return;
     }
@@ -84,93 +204,9 @@ function CinematicHero() {
 
     video.pause();
 
-    const mobileQuery =
-      window.matchMedia(
-        "(max-width: 680px), (pointer: coarse)"
-      );
-
-    const isMobile =
-      mobileQuery.matches;
-
     let disposed = false;
 
-    /*
-     * ========================================
-     * MOBILE VIDEO PRIMING
-     * ========================================
-     *
-     * iOS/Safari may refuse smooth seeking
-     * until the media element has been touched
-     * by a user gesture.
-     *
-     * First touch briefly starts playback,
-     * immediately pauses it, and leaves the
-     * video available for scroll seeking.
-     */
-
-    const primeVideo = () => {
-      if (
-        !isMobile ||
-        primedRef.current
-      ) {
-        return;
-      }
-
-      primedRef.current = true;
-
-      video.muted = true;
-
-      const playPromise =
-        video.play();
-
-      if (
-        playPromise &&
-        typeof playPromise.then ===
-          "function"
-      ) {
-        playPromise
-          .then(() => {
-            video.pause();
-          })
-          .catch(() => {
-            /*
-             * Even if play is rejected,
-             * scrolling can still attempt
-             * frame seeking.
-             */
-          });
-      }
-    };
-
-    if (isMobile) {
-      window.addEventListener(
-        "touchstart",
-        primeVideo,
-        {
-          passive: true,
-          once: true,
-        }
-      );
-
-      window.addEventListener(
-        "pointerdown",
-        primeVideo,
-        {
-          passive: true,
-          once: true,
-        }
-      );
-    }
-
-    /*
-     * ========================================
-     * DESKTOP SCRUB ENGINE
-     * ========================================
-     */
-
-    const updateDesktopVideo = (
-      timestamp
-    ) => {
+    const updateVideo = (timestamp) => {
       if (disposed) return;
 
       const target =
@@ -197,14 +233,13 @@ function CinematicHero() {
           current +
           difference * 0.42;
 
-        nextTime =
-          Math.max(
-            0,
-            Math.min(
-              nextTime,
-              duration - 0.04
-            )
-          );
+        nextTime = Math.max(
+          0,
+          Math.min(
+            nextTime,
+            duration - 0.04
+          )
+        );
 
         try {
           video.currentTime =
@@ -213,129 +248,53 @@ function CinematicHero() {
           lastSeekRef.current =
             timestamp;
         } catch {
-          /*
-             Ignore temporary seek errors.
-          */
+          // Ignore temporary seek errors.
         }
       }
 
       rafRef.current =
         requestAnimationFrame(
-          updateDesktopVideo
+          updateVideo
         );
     };
 
-    /*
-     * Desktop gets interpolation.
-     * Mobile uses direct ScrollTrigger
-     * seeking below instead.
-     */
-
-    if (!isMobile) {
-      rafRef.current =
-        requestAnimationFrame(
-          updateDesktopVideo
-        );
-    }
+    rafRef.current =
+      requestAnimationFrame(
+        updateVideo
+      );
 
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: section,
-
         start: "top top",
-
-        /*
-         * Desktop gets the long cinematic
-         * sequence.
-         *
-         * Mobile is shorter so users don't
-         * have to scroll through three full
-         * viewport lengths.
-         */
-        end: isMobile
-          ? "+=190%"
-          : "+=300%",
-
+        end: "+=300%",
         pin: true,
-
-        scrub: isMobile
-          ? 0.35
-          : 0.55,
-
+        scrub: 0.55,
         anticipatePin: 1,
-
         invalidateOnRefresh: true,
 
         onUpdate: (self) => {
           const p =
             self.progress;
 
-          const target =
+          targetTimeRef.current =
             p *
             Math.max(
               duration - 0.05,
               0
             );
 
-          /*
-           * DESKTOP
-           *
-           * Store target. RAF handles
-           * the actual seek.
-           */
-
-          if (!isMobile) {
-            targetTimeRef.current =
-              target;
-          }
-
-          /*
-           * MOBILE
-           *
-           * Since the optimized video has
-           * frequent keyframes, seek directly
-           * but only when the requested frame
-           * differs enough from the current.
-           */
-
-          if (
-            isMobile &&
-            !video.seeking &&
-            Math.abs(
-              video.currentTime -
-                target
-            ) > 0.075
-          ) {
-            try {
-              video.currentTime =
-                target;
-            } catch {
-              /*
-               Ignore temporary mobile seek
-               failures.
-              */
-            }
-          }
-
-          /*
-           * COPY STATES
-           */
-
-          if (p < 0.3) {
+          if (p < 0.29) {
             setActiveState(0);
-          } else if (p < 0.68) {
+          } else if (p < 0.69) {
             setActiveState(1);
           } else {
             setActiveState(2);
           }
 
-          /*
-           * PROGRESS
-           */
-
-          if (progressLine) {
+          if (progress) {
             gsap.set(
-              progressLine,
+              progress,
               {
                 scaleX: p,
               }
@@ -344,42 +303,26 @@ function CinematicHero() {
         },
       });
 
-      /*
-       * Desktop-only digital camera motion.
-       *
-       * Don't transform the video on mobile.
-       * It saves GPU work and prevents Safari
-       * compositing glitches.
-       */
+      gsap.fromTo(
+        video,
+        {
+          scale: 1.015,
+          xPercent: 0,
+        },
+        {
+          scale: 1.05,
+          xPercent: 1,
+          ease: "none",
 
-      if (!isMobile) {
-        gsap.fromTo(
-          video,
-          {
-            scale: 1.015,
-            xPercent: 0,
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "+=300%",
+            scrub: 0.8,
           },
-          {
-            scale: 1.05,
-            xPercent: 1,
-
-            ease: "none",
-
-            scrollTrigger: {
-              trigger: section,
-
-              start: "top top",
-
-              end: "+=300%",
-
-              scrub: 0.8,
-            },
-          }
-        );
-      }
+        }
+      );
     }, section);
-
-    ScrollTrigger.refresh();
 
     return () => {
       disposed = true;
@@ -390,19 +333,12 @@ function CinematicHero() {
         );
       }
 
-      window.removeEventListener(
-        "touchstart",
-        primeVideo
-      );
-
-      window.removeEventListener(
-        "pointerdown",
-        primeVideo
-      );
-
       ctx.revert();
     };
-  }, [videoReady]);
+  }, [
+    videoReady,
+    isMobile,
+  ]);
 
   const current =
     heroStates[activeState];
@@ -410,7 +346,11 @@ function CinematicHero() {
   return (
     <section
       ref={sectionRef}
-      className="cinematic-hero"
+      className={`cinematic-hero ${
+        isMobile
+          ? "cinematic-hero--mobile-video"
+          : "cinematic-hero--desktop-video"
+      }`}
     >
       <video
         ref={videoRef}
@@ -418,6 +358,8 @@ function CinematicHero() {
         src="/videos/wilsons-hero-scroll.mp4"
         muted
         playsInline
+        autoPlay={isMobile}
+        loop={isMobile}
         preload="auto"
         disablePictureInPicture
         controls={false}
@@ -426,27 +368,29 @@ function CinematicHero() {
             event.currentTarget;
 
           video.muted = true;
-          video.pause();
 
-          /*
-           * Move off exact zero because some
-           * mobile browsers don't paint frame
-           * zero reliably while paused.
-           */
+          if (!isMobile) {
+            video.pause();
 
-          try {
-            video.currentTime =
+            try {
+              video.currentTime =
+                0.01;
+            } catch {
+              // Initial seek may briefly fail.
+            }
+
+            targetTimeRef.current =
               0.01;
-          } catch {
-            /*
-               Initial seeking may briefly fail.
-            */
           }
 
-          targetTimeRef.current =
-            0.01;
-
           setVideoReady(true);
+        }}
+        onCanPlay={(event) => {
+          if (isMobile) {
+            event.currentTarget
+              .play()
+              .catch(() => {});
+          }
         }}
       />
 
@@ -454,7 +398,7 @@ function CinematicHero() {
 
       <div
         key={activeState}
-        className="cinematic-hero__copy-panel"
+        className="cinematic-hero__copy-panel cinematic-hero__copy-panel--transition"
       >
         <p className="cinematic-hero__eyebrow">
           {current.eyebrow}
@@ -462,12 +406,8 @@ function CinematicHero() {
 
         <h1 className="cinematic-hero__headline">
           {current.line1}
-
           <br />
-
-          <em>
-            {current.line2}
-          </em>
+          <em>{current.line2}</em>
         </h1>
 
         <p className="cinematic-hero__description">
@@ -488,19 +428,19 @@ function CinematicHero() {
         )}
       </div>
 
-      <div className="cinematic-hero__scroll">
-        <span>
-          {activeState === 2
-            ? "DISCOVER WILSON’S"
-            : "SCROLL TO EXPLORE"}
-        </span>
+      {!isMobile && (
+        <div className="cinematic-hero__scroll">
+          <span>
+            {activeState === 2
+              ? "DISCOVER WILSON’S"
+              : "SCROLL TO EXPLORE"}
+          </span>
 
-        <div className="cinematic-hero__scroll-track">
-          <span
-            ref={progressRef}
-          />
+          <div className="cinematic-hero__scroll-track">
+            <span ref={progressRef} />
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }
