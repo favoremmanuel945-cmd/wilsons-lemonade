@@ -17568,3 +17568,85 @@ html[data-theme="dark"]
     z-index: 5 !important;
   }
 }
+
+/* ========================================
+   FINAL CINEMATIC HERO BEHAVIOR
+   DESKTOP + MOBILE SCROLL CONTROL
+======================================== */
+
+.cinematic-hero {
+  position: relative;
+
+  overflow: hidden;
+
+  background: #d9cfad;
+}
+
+
+.cinematic-hero__video {
+  display: block;
+
+  visibility: visible;
+
+  opacity: 1;
+
+  background: #d9cfad;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 680px), (pointer: coarse) {
+
+  .cinematic-hero {
+    height: 100svh !important;
+
+    min-height:
+      680px !important;
+  }
+
+
+  .cinematic-hero__video {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    object-fit:
+      cover !important;
+
+    object-position:
+      60%
+      center !important;
+
+    transform:
+      none !important;
+
+    will-change:
+      auto !important;
+
+    z-index:
+      0 !important;
+  }
+
+
+  .cinematic-hero__overlay {
+    z-index:
+      1 !important;
+  }
+
+
+  .cinematic-hero__copy-panel {
+    z-index:
+      4 !important;
+  }
+
+
+  .cinematic-hero__scroll {
+    z-index:
+      5 !important;
+  }
+}
